@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toptima Hypermarket - Everything You Need Under One Roof</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(45deg, #ff6b35, #f7931e, #ffcc02, #ff6b35);
+            background-size: 400% 400%;
+            animation: gradientShift 3s ease infinite;
+            position: relative;
+        }
+        
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(255,255,255,0.3) 2px, transparent 2px),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.2) 1px, transparent 1px),
+                radial-gradient(circle at 40% 60%, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px, 30px 30px, 70px 70px;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .category-card {
+            transition: all 0.3s ease;
+            border: 3px solid #ff6b35;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .category-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(255,107,53,0.3);
+        }
+        
+        .category-card::before {
+            content: 'SALE!';
+            position: absolute;
+            top: 10px;
+            right: -30px;
+            background: #ff0000;
+            color: white;
+            padding: 5px 40px;
+            font-weight: bold;
+            font-size: 12px;
+            transform: rotate(45deg);
+            z-index: 10;
+        }
+        
+        .price-tag {
+            background: linear-gradient(45deg, #ff0000, #ff6b35);
+            color: white;
+            font-weight: bold;
+            padding: 2px 8px;
+            border-radius: 15px;
+            font-size: 14px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .nav-item {
+            transition: all 0.2s ease;
+        }
+        
+        .nav-item:hover {
+            transform: translateY(-2px);
+        }
+        
+        .page {
+            min-height: 100vh;
+            padding-bottom: 80px;
+            scroll-margin-top: 0;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .testimonial-card {
+            background: linear-gradient(135deg, #ffffff, #f8fafc);
+            border-left: 4px solid #22c55e;
+        }
+        
+        .delivery-icon {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Home Page -->
+    <div id="home" class="page">
+        <!-- Hero Section -->
+        <div class="hero-bg min-h-screen flex items-center justify-center text-white relative overflow-hidden">
+            <div class="text-center z-10 px-4 max-w-4xl mx-auto">
+                <!-- Logo -->
+                <div class="mb-8">
+                    <div class="inline-flex items-center justify-center w-24 h-24 bg-white rounded-full mb-4 shadow-2xl">
+                        <svg class="w-12 h-12 text-green-600" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M7 4V2C7 1.45 7.45 1 8 1H16C16.55 1 17 1.45 17 2V4H20C20.55 4 21 4.45 21 5S20.55 6 20 6H19V19C19 20.1 18.1 21 17 21H7C5.9 21 5 20.1 5 19V6H4C3.45 6 3 5.55 3 5S3.45 4 4 4H7ZM9 3V4H15V3H9ZM7 6V19H17V6H7Z"/>
+                            <circle cx="9" cy="8" r="1"/>
+                            <circle cx="15" cy="8" r="1"/>
+                            <circle cx="12" cy="11" r="1"/>
+                        </svg>
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-bold mb-4 drop-shadow-lg">
+                        <span class="text-white">TOPTIMA</span>
+                        <span class="text-yellow-300">HYPER</span>
+                    </h1>
+                    <div class="bg-red-600 text-white px-6 py-2 rounded-full text-lg font-bold mb-4 inline-block animate-bounce">
+                        💰 LOWEST PRICES GUARANTEED! 💰
+                    </div>
+                </div>
+                
+                <!-- Tagline -->
+                <p class="text-xl md:text-2xl mb-4 font-medium drop-shadow-md">
+                    Save More, Spend Less - Quality at Unbeatable Prices!
+                </p>
+                <div class="flex flex-wrap justify-center gap-4 mb-8">
+                    <span class="bg-yellow-400 text-black px-4 py-2 rounded-full font-bold text-sm">UP TO 70% OFF</span>
+                    <span class="bg-red-500 text-white px-4 py-2 rounded-full font-bold text-sm">DAILY DEALS</span>
+                    <span class="bg-green-500 text-white px-4 py-2 rounded-full font-bold text-sm">BULK DISCOUNTS</span>
+                </div>
+                
+                <!-- CTA Button -->
+                <button onclick="showPage('categories')" class="bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-700 hover:to-orange-600 text-white px-8 py-4 rounded-full text-lg font-bold shadow-2xl transform hover:scale-110 transition-all duration-300 border-4 border-yellow-400">
+                    🛒 SHOP NOW & SAVE BIG! 🛒
+                </button>
+            </div>
+            
+            <!-- Floating Elements -->
+            <div class="absolute top-20 left-10 animate-bounce">
+                <div class="w-20 h-20 bg-red-500 rounded-full flex items-center justify-center text-white font-bold shadow-lg border-4 border-yellow-400">
+                    <div class="text-center">
+                        <div class="text-xs">UP TO</div>
+                        <div class="text-lg">70%</div>
+                        <div class="text-xs">OFF</div>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute top-40 right-20 animate-pulse">
+                <div class="w-16 h-16 bg-yellow-400 rounded-full flex items-center justify-center text-black font-bold shadow-lg border-2 border-red-500">
+                    <div class="text-center">
+                        <div class="text-xs">MEGA</div>
+                        <div class="text-sm">SALE</div>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute bottom-40 left-20 animate-bounce" style="animation-delay: 1s;">
+                <div class="w-18 h-18 bg-green-500 rounded-full flex items-center justify-center text-white font-bold shadow-lg border-3 border-white">
+                    <div class="text-center">
+                        <div class="text-2xl">💰</div>
+                        <div class="text-xs">SAVE</div>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute top-60 left-1/2 animate-spin" style="animation-duration: 4s;">
+                <div class="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center text-white font-bold shadow-lg">
+                    <span class="text-lg">%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Categories Page -->
+    <div id="categories" class="page">
+        <div class="bg-gradient-to-br from-green-50 to-red-50 min-h-screen py-8">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="text-center mb-12">
+                    <div class="bg-red-600 text-white px-8 py-3 rounded-full inline-block mb-4">
+                        <span class="text-2xl font-bold">🔥 HOT DEALS BY CATEGORY 🔥</span>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">MASSIVE SAVINGS AWAIT!</h2>
+                    <p class="text-xl text-gray-600">Browse categories and grab the best deals before they're gone!</p>
+                    <div class="flex justify-center gap-4 mt-4">
+                        <span class="bg-yellow-400 text-black px-4 py-2 rounded-full font-bold text-sm animate-pulse">LIMITED TIME</span>
+                        <span class="bg-red-500 text-white px-4 py-2 rounded-full font-bold text-sm animate-pulse">WHILE STOCKS LAST</span>
+                    </div>
+                </div>
+                
+                <div class="product-grid">
+                    <!-- Grocery -->
+                    <div class="category-card bg-white rounded-2xl shadow-lg overflow-hidden cursor-pointer" onclick="showCategoryItems('grocery')">
+                        <div class="h-48 bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center relative">
+                            <div class="text-6xl">🛒</div>
+                            <div class="absolute top-2 left-2 bg-red-500 text-white px-2 py-1 rounded text-xs font-bold">UP TO 50% OFF</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">Grocery Essentials</h3>
+                            <p class="text-gray-600">Daily essentials, pantry items, and household goods</p>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="price-tag">MEGA DEALS</span>
+                                <div class="text-orange-600 font-bold">View Products →</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Fresh Foods -->
+                    <div class="category-card bg-white rounded-2xl shadow-lg overflow-hidden cursor-pointer" onclick="showCategoryItems('fresh-foods')">
+                        <div class="h-48 bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center relative">
+                            <div class="text-6xl">🥬</div>
+                            <div class="absolute top-2 left-2 bg-green-500 text-white px-2 py-1 rounded text-xs font-bold">FRESH DAILY</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">Fresh Foods</h3>
+                            <p class="text-gray-600">Fresh fruits, vegetables, meat, and dairy products</p>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="price-tag">FARM FRESH</span>
+                                <div class="text-orange-600 font-bold">View Products →</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Electronics -->
+                    <div class="category-card bg-white rounded-2xl shadow-lg overflow-hidden cursor-pointer" onclick="showCategoryItems('electronics')">
+                        <div class="h-48 bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center relative">
+                            <div class="text-6xl">📱</div>
+                            <div class="absolute top-2 left-2 bg-blue-500 text-white px-2 py-1 rounded text-xs font-bold">TECH DEALS</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">Electronics</h3>
+                            <p class="text-gray-600">Latest gadgets, appliances, and tech accessories</p>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="price-tag">HUGE SAVINGS</span>
+                                <div class="text-orange-600 font-bold">View Products →</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Home & Living -->
+                    <div class="category-card bg-white rounded-2xl shadow-lg overflow-hidden cursor-pointer" onclick="showCategoryItems('home-living')">
+                        <div class="h-48 bg-gradient-to-br from-orange-400 to-red-500 flex items-center justify-center relative">
+                            <div class="text-6xl">🏠</div>
+                            <div class="absolute top-2 left-2 bg-orange-500 text-white px-2 py-1 rounded text-xs font-bold">HOME SALE</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">Home & Living</h3>
+                            <p class="text-gray-600">Furniture, decor, kitchenware, and home essentials</p>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="price-tag">CLEARANCE</span>
+                                <div class="text-orange-600 font-bold">View Products →</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Apparels & Accessories -->
+                    <div class="category-card bg-white rounded-2xl shadow-lg overflow-hidden cursor-pointer" onclick="showCategoryItems('apparels')">
+                        <div class="h-48 bg-gradient-to-br from-pink-400 to-rose-600 flex items-center justify-center relative">
+                            <div class="text-6xl">👕</div>
+                            <div class="absolute top-2 left-2 bg-pink-500 text-white px-2 py-1 rounded text-xs font-bold">FASHION SALE</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">Fashion & Style</h3>
+                            <p class="text-gray-600">Trendy clothing, shoes, bags, and accessories</p>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="price-tag">70% OFF</span>
+                                <div class="text-orange-600 font-bold">View Products →</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Bakery Items -->
+                    <div class="category-card bg-white rounded-2xl shadow-lg overflow-hidden cursor-pointer" onclick="showCategoryItems('bakery')">
+                        <div class="h-48 bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center relative">
+                            <div class="text-6xl">🍞</div>
+                            <div class="absolute top-2 left-2 bg-yellow-500 text-black px-2 py-1 rounded text-xs font-bold">BAKED FRESH</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">Fresh Bakery</h3>
+                            <p class="text-gray-600">Fresh bread, cakes, pastries, and baked goods</p>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="price-tag">BUY 2 GET 1</span>
+                                <div class="text-orange-600 font-bold">View Products →</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Category Items View -->
+                <div id="category-items" class="hidden">
+                    <div class="flex items-center justify-between mb-8">
+                        <button onclick="showMainCategories()" class="flex items-center text-green-600 hover:text-green-700 font-semibold">
+                            ← Back to Categories
+                        </button>
+                        <div class="flex items-center space-x-4">
+                            <span class="text-gray-600">Cart:</span>
+                            <div class="bg-red-600 text-white px-3 py-1 rounded-full font-semibold">
+                                <span id="cart-count">0</span> items
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 id="category-title" class="text-3xl font-bold text-gray-800 mb-8"></h3>
+                    
+                    <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                        <!-- Products will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delivery Page -->
+    <div id="delivery" class="page">
+        <div class="bg-gradient-to-br from-green-50 to-blue-50 min-h-screen py-8">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Home Delivery Service</h2>
+                    <p class="text-xl text-gray-600">Shop from home and get everything delivered to your doorstep</p>
+                </div>
+                
+                <!-- Delivery Features -->
+                <div class="grid md:grid-cols-3 gap-8 mb-12">
+                    <div class="text-center">
+                        <div class="delivery-icon w-20 h-20 rounded-full flex items-center justify-center text-white text-3xl mx-auto mb-4 shadow-lg">
+                            🚚
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Fast Delivery</h3>
+                        <p class="text-gray-600">Same-day delivery available for orders placed before 2 PM</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="delivery-icon w-20 h-20 rounded-full flex items-center justify-center text-white text-3xl mx-auto mb-4 shadow-lg">
+                            💳
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Easy Payment</h3>
+                        <p class="text-gray-600">Multiple payment options including cash on delivery</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="delivery-icon w-20 h-20 rounded-full flex items-center justify-center text-white text-3xl mx-auto mb-4 shadow-lg">
+                            🕐
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">24/7 Service</h3>
+                        <p class="text-gray-600">Round-the-clock customer support and order tracking</p>
+                    </div>
+                </div>
+                
+                <!-- Order Process -->
+                <div class="bg-white rounded-2xl shadow-xl p-8">
+                    <h3 class="text-3xl font-bold text-center text-gray-800 mb-8">How to Order Online</h3>
+                    <div class="grid md:grid-cols-4 gap-6">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-4 font-bold">1</div>
+                            <h4 class="font-semibold text-gray-800 mb-2">Browse Products</h4>
+                            <p class="text-sm text-gray-600">Select items from our categories</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-4 font-bold">2</div>
+                            <h4 class="font-semibold text-gray-800 mb-2">Add to Cart</h4>
+                            <p class="text-sm text-gray-600">Review your selected items</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-4 font-bold">3</div>
+                            <h4 class="font-semibold text-gray-800 mb-2">Checkout</h4>
+                            <p class="text-sm text-gray-600">Enter delivery details and pay</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-4 font-bold">4</div>
+                            <h4 class="font-semibold text-gray-800 mb-2">Get Delivered</h4>
+                            <p class="text-sm text-gray-600">Receive your order at home</p>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-8">
+                        <button class="bg-red-600 hover:bg-red-700 text-white px-8 py-3 rounded-full text-lg font-semibold shadow-lg transform hover:scale-105 transition-all duration-300">
+                            Start Online Shopping
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feedback Page -->
+    <div id="feedback" class="page">
+        <div class="bg-gradient-to-br from-purple-50 to-pink-50 min-h-screen py-8">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Customer Feedback</h2>
+                    <p class="text-xl text-gray-600">We value your opinion and strive to improve our service</p>
+                </div>
+                
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <!-- Feedback Form -->
+                    <div class="bg-white rounded-2xl shadow-xl p-8">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">Share Your Experience</h3>
+                        <form onsubmit="submitFeedback(event)">
+                            <div class="mb-4">
+                                <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Your Name</label>
+                                <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" required>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="rating" class="block text-sm font-medium text-gray-700 mb-2">Overall Rating</label>
+                                <div class="flex space-x-2">
+                                    <button type="button" onclick="setRating(1)" class="rating-star text-2xl text-gray-300 hover:text-yellow-400 transition-colors">⭐</button>
+                                    <button type="button" onclick="setRating(2)" class="rating-star text-2xl text-gray-300 hover:text-yellow-400 transition-colors">⭐</button>
+                                    <button type="button" onclick="setRating(3)" class="rating-star text-2xl text-gray-300 hover:text-yellow-400 transition-colors">⭐</button>
+                                    <button type="button" onclick="setRating(4)" class="rating-star text-2xl text-gray-300 hover:text-yellow-400 transition-colors">⭐</button>
+                                    <button type="button" onclick="setRating(5)" class="rating-star text-2xl text-gray-300 hover:text-yellow-400 transition-colors">⭐</button>
+                                </div>
+                                <input type="hidden" id="rating" value="0">
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label for="feedback" class="block text-sm font-medium text-gray-700 mb-2">Your Feedback</label>
+                                <textarea id="feedback" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="Tell us about your experience..." required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-semibold shadow-lg transform hover:scale-105 transition-all duration-300">
+                                Submit Feedback
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <!-- Testimonials -->
+                    <div class="space-y-6">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">What Our Customers Say</h3>
+                        
+                        <div class="testimonial-card p-6 rounded-xl shadow-lg">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center text-white font-bold mr-4">A</div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Ahmed Al-Rashid</h4>
+                                    <div class="text-yellow-400">⭐⭐⭐⭐⭐</div>
+                                </div>
+                            </div>
+                            <p class="text-gray-600">"Excellent service and fresh products! The home delivery is super convenient and always on time."</p>
+                        </div>
+                        
+                        <div class="testimonial-card p-6 rounded-xl shadow-lg">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-red-500 rounded-full flex items-center justify-center text-white font-bold mr-4">S</div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Sarah Johnson</h4>
+                                    <div class="text-yellow-400">⭐⭐⭐⭐⭐</div>
+                                </div>
+                            </div>
+                            <p class="text-gray-600">"Great variety of products and competitive prices. The staff is always helpful and friendly."</p>
+                        </div>
+                        
+                        <div class="testimonial-card p-6 rounded-xl shadow-lg">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold mr-4">M</div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Mohammed Hassan</h4>
+                                    <div class="text-yellow-400">⭐⭐⭐⭐⭐</div>
+                                </div>
+                            </div>
+                            <p class="text-gray-600">"Love shopping here! Everything is well-organized and the quality is always top-notch."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white shadow-2xl border-t border-gray-200 z-50">
+        <div class="flex justify-around items-center py-2">
+            <button onclick="showPage('home')" class="nav-item flex flex-col items-center py-2 px-4 text-orange-600 hover:text-red-600">
+                <span class="text-2xl mb-1">🏠</span>
+                <span class="text-xs font-medium">Home</span>
+            </button>
+            <button onclick="showPage('categories')" class="nav-item flex flex-col items-center py-2 px-4 text-orange-600 hover:text-red-600">
+                <span class="text-2xl mb-1">🛒</span>
+                <span class="text-xs font-medium">Categories</span>
+            </button>
+            <button onclick="showPage('delivery')" class="nav-item flex flex-col items-center py-2 px-4 text-orange-600 hover:text-red-600">
+                <span class="text-2xl mb-1">🚚</span>
+                <span class="text-xs font-medium">Delivery</span>
+            </button>
+            <button onclick="showPage('feedback')" class="nav-item flex flex-col items-center py-2 px-4 text-orange-600 hover:text-red-600">
+                <span class="text-2xl mb-1">💬</span>
+                <span class="text-xs font-medium">Feedback</span>
+            </button>
+        </div>
+    </nav>
+
+    <script>
+        let currentRating = 0;
+        let cart = [];
+        let currentSection = 'home';
+        
+        // Product data for all categories
+        const products = {
+            grocery: [
+                { id: 1, name: 'Basmati Rice 5kg', price: 25.99, emoji: '🍚', description: 'Premium quality long grain rice' },
+                { id: 2, name: 'Olive Oil 1L', price: 12.50, emoji: '🫒', description: 'Extra virgin olive oil' },
+                { id: 3, name: 'Pasta 500g', price: 3.99, emoji: '🍝', description: 'Italian durum wheat pasta' },
+                { id: 4, name: 'Canned Tomatoes', price: 2.25, emoji: '🥫', description: 'Organic peeled tomatoes' },
+                { id: 5, name: 'Honey 500g', price: 8.75, emoji: '🍯', description: 'Pure natural honey' },
+                { id: 6, name: 'Black Tea 100 bags', price: 6.50, emoji: '🫖', description: 'Premium Ceylon tea' }
+            ],
+            'fresh-foods': [
+                { id: 7, name: 'Fresh Bananas 1kg', price: 2.99, emoji: '🍌', description: 'Ripe yellow bananas' },
+                { id: 8, name: 'Red Apples 1kg', price: 4.50, emoji: '🍎', description: 'Crispy red apples' },
+                { id: 9, name: 'Chicken Breast 1kg', price: 12.99, emoji: '🍗', description: 'Fresh boneless chicken' },
+                { id: 10, name: 'Fresh Milk 1L', price: 3.25, emoji: '🥛', description: 'Full cream fresh milk' },
+                { id: 11, name: 'Carrots 500g', price: 1.99, emoji: '🥕', description: 'Fresh organic carrots' },
+                { id: 12, name: 'Tomatoes 1kg', price: 3.75, emoji: '🍅', description: 'Vine ripened tomatoes' }
+            ],
+            electronics: [
+                { id: 13, name: 'Smartphone', price: 299.99, emoji: '📱', description: 'Latest Android smartphone' },
+                { id: 14, name: 'Bluetooth Headphones', price: 79.99, emoji: '🎧', description: 'Wireless noise-canceling' },
+                { id: 15, name: 'Laptop Charger', price: 45.00, emoji: '🔌', description: 'Universal laptop adapter' },
+                { id: 16, name: 'Power Bank', price: 25.99, emoji: '🔋', description: '10000mAh portable charger' },
+                { id: 17, name: 'USB Cable', price: 12.50, emoji: '🔗', description: 'Fast charging USB-C cable' },
+                { id: 18, name: 'Wireless Mouse', price: 35.00, emoji: '🖱️', description: 'Ergonomic wireless mouse' }
+            ],
+            'home-living': [
+                { id: 19, name: 'Bed Sheets Set', price: 45.99, emoji: '🛏️', description: 'Cotton queen size sheets' },
+                { id: 20, name: 'Kitchen Knife Set', price: 89.99, emoji: '🔪', description: 'Professional chef knives' },
+                { id: 21, name: 'Decorative Pillow', price: 19.99, emoji: '🛋️', description: 'Soft decorative cushion' },
+                { id: 22, name: 'Table Lamp', price: 65.00, emoji: '💡', description: 'Modern LED desk lamp' },
+                { id: 23, name: 'Storage Basket', price: 28.50, emoji: '🧺', description: 'Woven storage organizer' },
+                { id: 24, name: 'Wall Clock', price: 42.99, emoji: '🕐', description: 'Modern minimalist clock' }
+            ],
+            apparels: [
+                { id: 25, name: 'Cotton T-Shirt', price: 19.99, emoji: '👕', description: 'Comfortable cotton tee' },
+                { id: 26, name: 'Denim Jeans', price: 59.99, emoji: '👖', description: 'Classic blue denim jeans' },
+                { id: 27, name: 'Running Shoes', price: 89.99, emoji: '👟', description: 'Lightweight sports shoes' },
+                { id: 28, name: 'Leather Handbag', price: 125.00, emoji: '👜', description: 'Genuine leather bag' },
+                { id: 29, name: 'Winter Jacket', price: 149.99, emoji: '🧥', description: 'Warm winter coat' },
+                { id: 30, name: 'Baseball Cap', price: 24.99, emoji: '🧢', description: 'Adjustable sports cap' }
+            ],
+            bakery: [
+                { id: 31, name: 'Fresh Bread Loaf', price: 2.99, emoji: '🍞', description: 'Whole wheat bread' },
+                { id: 32, name: 'Chocolate Cake', price: 18.99, emoji: '🎂', description: 'Rich chocolate layer cake' },
+                { id: 33, name: 'Croissants 6pc', price: 8.50, emoji: '🥐', description: 'Buttery French croissants' },
+                { id: 34, name: 'Bagels 4pc', price: 5.99, emoji: '🥯', description: 'Fresh sesame bagels' },
+                { id: 35, name: 'Muffins 6pc', price: 12.99, emoji: '🧁', description: 'Blueberry muffins' },
+                { id: 36, name: 'Pizza Base', price: 4.50, emoji: '🍕', description: 'Ready-to-use pizza dough' }
+            ]
+        };
+        
+        function showPage(pageId) {
+            currentSection = pageId;
+            
+            // Smooth scroll to section
+            const targetSection = document.getElementById(pageId);
+            targetSection.scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+            
+            // Reset categories view when navigating to categories
+            if (pageId === 'categories') {
+                setTimeout(() => showMainCategories(), 500);
+            }
+            
+            // Update navigation active state
+            updateActiveNavItem(pageId);
+        }
+        
+        function updateActiveNavItem(activePageId) {
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.classList.remove('text-red-600');
+                item.classList.add('text-orange-600');
+            });
+            
+            // Find and highlight active nav item
+            const activeNavItem = Array.from(navItems).find(item => {
+                const onclick = item.getAttribute('onclick');
+                return onclick && onclick.includes(activePageId);
+            });
+            
+            if (activeNavItem) {
+                activeNavItem.classList.remove('text-orange-600');
+                activeNavItem.classList.add('text-red-600');
+            }
+        }
+        
+        function showCategoryItems(categoryId) {
+            const categoryData = products[categoryId];
+            const categoryNames = {
+                'grocery': 'Grocery Items',
+                'fresh-foods': 'Fresh Foods',
+                'electronics': 'Electronics',
+                'home-living': 'Home & Living',
+                'apparels': 'Apparels & Accessories',
+                'bakery': 'Bakery Items'
+            };
+            
+            // Hide main categories and show items view
+            document.querySelector('.product-grid').classList.add('hidden');
+            document.getElementById('category-items').classList.remove('hidden');
+            
+            // Set category title
+            document.getElementById('category-title').textContent = categoryNames[categoryId];
+            
+            // Generate products grid
+            const productsGrid = document.getElementById('products-grid');
+            productsGrid.innerHTML = categoryData.map(product => {
+                const originalPrice = (product.price * 1.5).toFixed(2);
+                const discount = Math.floor(Math.random() * 40) + 20; // 20-60% discount
+                return `
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:scale-105 border-2 border-orange-200 relative">
+                    <div class="absolute top-2 right-2 bg-red-500 text-white px-2 py-1 rounded-full text-xs font-bold z-10">
+                        ${discount}% OFF
+                    </div>
+                    <div class="h-48 bg-gradient-to-br from-yellow-50 to-orange-100 flex items-center justify-center relative">
+                        <div class="text-6xl">${product.emoji}</div>
+                        <div class="absolute bottom-2 left-2 bg-green-500 text-white px-2 py-1 rounded text-xs font-bold">
+                            BEST PRICE
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-bold text-gray-800 mb-2">${product.name}</h4>
+                        <p class="text-sm text-gray-600 mb-3">${product.description}</p>
+                        <div class="mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="text-lg text-gray-400 line-through">$${originalPrice}</span>
+                                <span class="text-2xl font-bold text-red-600">$${product.price}</span>
+                            </div>
+                            <div class="text-xs text-green-600 font-bold">You Save: $${(originalPrice - product.price).toFixed(2)}</div>
+                        </div>
+                        <button onclick="addToCart(${product.id})" class="w-full bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-700 hover:to-orange-600 text-white px-4 py-2 rounded-lg font-bold transition-all transform hover:scale-105 border-2 border-yellow-400">
+                            🛒 GRAB THIS DEAL!
+                        </button>
+                    </div>
+                </div>
+            `;
+            }).join('');
+        }
+        
+        function showMainCategories() {
+            document.querySelector('.product-grid').classList.remove('hidden');
+            document.getElementById('category-items').classList.add('hidden');
+        }
+        
+        function addToCart(productId) {
+            // Find product in all categories
+            let product = null;
+            for (const category in products) {
+                product = products[category].find(p => p.id === productId);
+                if (product) break;
+            }
+            
+            if (product) {
+                const existingItem = cart.find(item => item.id === productId);
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({ ...product, quantity: 1 });
+                }
+                
+                updateCartCount();
+                showCustomAlert(`${product.name} added to cart! 🛒`, 'success');
+            }
+        }
+        
+        function updateCartCount() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').textContent = totalItems;
+        }
+        
+        function setRating(rating) {
+            currentRating = rating;
+            document.getElementById('rating').value = rating;
+            
+            const stars = document.querySelectorAll('.rating-star');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.remove('text-gray-300');
+                    star.classList.add('text-yellow-400');
+                } else {
+                    star.classList.remove('text-yellow-400');
+                    star.classList.add('text-gray-300');
+                }
+            });
+        }
+        
+        function submitFeedback(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const rating = document.getElementById('rating').value;
+            const feedback = document.getElementById('feedback').value;
+            
+            if (rating === '0') {
+                // Create custom modal instead of alert
+                showCustomAlert('Please select a rating before submitting!');
+                return;
+            }
+            
+            // Show success message
+            showCustomAlert(`Thank you ${name}! Your ${rating}-star feedback has been submitted successfully. We appreciate your input!`, 'success');
+            
+            // Reset form
+            document.getElementById('name').value = '';
+            document.getElementById('feedback').value = '';
+            setRating(0);
+        }
+        
+        function showCustomAlert(message, type = 'info') {
+            // Create modal overlay
+            const overlay = document.createElement('div');
+            overlay.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            
+            // Create modal content
+            const modal = document.createElement('div');
+            modal.className = `bg-white rounded-2xl p-8 max-w-md mx-4 shadow-2xl transform transition-all duration-300 ${type === 'success' ? 'border-l-4 border-green-500' : 'border-l-4 border-red-500'}`;
+            
+            modal.innerHTML = `
+                <div class="text-center">
+                    <div class="text-4xl mb-4">${type === 'success' ? '✅' : '⚠️'}</div>
+                    <p class="text-gray-800 mb-6">${message}</p>
+                    <button onclick="this.closest('.fixed').remove()" class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg font-semibold transition-colors">
+                        OK
+                    </button>
+                </div>
+            `;
+            
+            overlay.appendChild(modal);
+            document.body.appendChild(overlay);
+            
+            // Auto-remove after 5 seconds for success messages
+            if (type === 'success') {
+                setTimeout(() => {
+                    if (overlay.parentNode) {
+                        overlay.remove();
+                    }
+                }, 5000);
+            }
+        }
+        
+        // Scroll detection for navigation highlighting
+        function handleScroll() {
+            const sections = ['home', 'categories', 'delivery', 'feedback'];
+            const scrollPosition = window.scrollY + 100;
+            
+            for (let i = sections.length - 1; i >= 0; i--) {
+                const section = document.getElementById(sections[i]);
+                if (section && scrollPosition >= section.offsetTop) {
+                    if (currentSection !== sections[i]) {
+                        currentSection = sections[i];
+                        updateActiveNavItem(sections[i]);
+                    }
+                    break;
+                }
+            }
+        }
+        
+        // Add smooth scrolling and page transitions
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add loading animation
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 0.5s ease';
+                document.body.style.opacity = '1';
+            }, 100);
+            
+            // Add scroll listener for navigation highlighting
+            window.addEventListener('scroll', handleScroll);
+            
+            // Set initial active nav item
+            updateActiveNavItem('home');
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98f5425de1ba17b2',t:'MTc2MDU5MzYyMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
